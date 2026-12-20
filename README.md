@@ -18,7 +18,9 @@ Tenho interesse em transformar bases operacionais e financeiras em indicadores c
 | **02 · DRE Gerencial e Orçado x Realizado** | Evidenciar desempenho financeiro e desvios orçamentários | Receita líquida, custos, despesas, resultado, margem e variações |
 | **03 · Checking de Mídia e Controle de PIs** | Consolidar informações para validar pedidos de inserção e notas fiscais | PIs pendentes, NFs a conferir, divergências, status e acompanhamento por período |
 
-Os projetos acima representam temas de estudo e aplicação profissional em BI. As demonstrações públicas utilizarão dados fictícios ou anonimizados; nenhuma informação interna de empresas ou clientes será disponibilizada.
+Os projetos acima representam temas de estudo e aplicação profissional em BI. As demonstrações públicas utilizam dados fictícios; nenhuma informação interna de empresas ou clientes é disponibilizada.
+
+**[Explore os 3 estudos de caso — modelos de dados, KPIs e consultas SQL](https://github.com/barbaravelosodalmeida-dotcom/barbaravelosodalmeida-dotcom/blob/main/PROJETOS.md)**
 
 ## Competências
 
