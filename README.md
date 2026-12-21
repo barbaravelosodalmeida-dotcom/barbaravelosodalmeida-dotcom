@@ -15,7 +15,7 @@ Tenho interesse em transformar bases operacionais e financeiras em indicadores c
 | Projeto | Desafio de negócio | Indicadores e análise |
 | :--- | :--- | :--- |
 | **[01 · Faturamento e Recebíveis — V2.0](https://github.com/barbaravelosodalmeida-dotcom/barbaravelosodalmeida-dotcom/tree/main/projetos/faturamento)** | Acompanhar faturamento e títulos em aberto, priorizando cobranças | Total faturado, recebido, saldo em aberto, inadimplência e aging |
-| **02 · DRE Gerencial e Orçado x Realizado** | Evidenciar desempenho financeiro e desvios orçamentários | Receita líquida, custos, despesas, resultado, margem e variações |
+| **[02 · DRE Gerencial — V2.0](https://github.com/barbaravelosodalmeida-dotcom/barbaravelosodalmeida-dotcom/tree/main/projetos/dre)** | Evidenciar desempenho financeiro e evolução da rentabilidade | Receita líquida, custos, despesas, resultado, margem e variações |
 | **03 · Checking de Mídia e Controle de PIs** | Consolidar informações para validar pedidos de inserção e notas fiscais | PIs pendentes, NFs a conferir, divergências, status e acompanhamento por período |
 
 Os projetos acima representam temas de estudo e aplicação profissional em BI. As demonstrações públicas utilizam dados fictícios; nenhuma informação interna de empresas ou clientes é disponibilizada.
