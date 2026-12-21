@@ -63,3 +63,49 @@ FROM titulos;
 ```sql
 WITH dre(conta, orcado, realizado, sinal) AS (
   VALUES ('Receita liquida',110000,100000,1),
+         ('Custos',52000,50000,-1),
+         ('Despesas operacionais',24000,20000,-1)
+)
+SELECT SUM(orcado*sinal) AS resultado_orcado,
+       SUM(realizado*sinal) AS resultado_realizado,
+       SUM((realizado-orcado)*sinal) AS variacao_resultado
+FROM dre;
+```
+
+**Aplicação em Power BI:** evolução mensal, cascata de resultados, indicadores de margem e comparação entre períodos.
+
+## 03 · Checking de mídia e controle de PIs
+
+**Projeto completo publicado:** [Controle de Checking — V2.0 (Power BI)](https://github.com/barbaravelosodalmeida-dotcom/barbaravelosodalmeida-dotcom/tree/main/projetos/checking). Inclui o PBIX, uma base inteiramente fictícia de 300 PIs e a documentação de 17 medidas DAX.
+
+**Problema:** acompanhar pedidos de inserção, identificar pendências de notas fiscais e divergências e facilitar a conferência documental.
+
+**Modelo:** registros sintéticos com identificador de PI, cliente, veículo, período de veiculação, negociação (Normal ou Pagto. Antecipado), informações de NF e status de verificação.
+
+| Indicador | Resultado da base fictícia |
+|---|---:|
+| Total de PIs | 300 |
+| Concluídos | 183 |
+| Não veiculados | 13 |
+| Nota não lançada | 38 |
+| NF a conferir | 39 |
+| Divergências | 27 |
+
+**Exemplo SQL (SQLite, base ilustrativa independente):**
+
+```sql
+WITH pis(id, cliente, status) AS (
+  VALUES (1,'Cliente A','Concluido'),
+         (2,'Cliente B','NF a conferir'),
+         (3,'Cliente A','Divergencia'),
+         (4,'Cliente B','NF a conferir')
+)
+SELECT cliente, COUNT(*) AS total_pis,
+       SUM(CASE WHEN status = 'NF a conferir' THEN 1 ELSE 0 END) AS nf_a_conferir
+FROM pis
+GROUP BY cliente;
+```
+
+**Aplicação em Power BI:** painel de acompanhamento operacional por cliente e negociação, e página de detalhamento individual do PI com informações de faturamento e observações.
+
+Nenhum registro de cliente real é utilizado na base demonstrativa.
