@@ -46,6 +46,8 @@ FROM titulos;
 
 ## 02 · DRE gerencial e orçamento
 
+**Projeto completo publicado:** [DRE Gerencial — V2.0 (Power BI)](https://github.com/barbaravelosodalmeida-dotcom/barbaravelosodalmeida-dotcom/tree/main/projetos/dre). Inclui o PBIX, a base simulada de 108 registros e 41 medidas DAX. O dashboard compara períodos equivalentes de 2025 e 2026, com análises vertical e horizontal. O exemplo simplificado de orçamento abaixo é independente do dashboard publicado.
+
 **Problema:** acompanhar lucratividade e compreender a diferença entre o orçamento e o desempenho realizado.
 
 **Modelo:** valor por período, conta contábil e cenário (Realizado ou Orçado). Custos e despesas são valores positivos, subtraídos no cálculo do resultado. Exemplo simplificado, sem itens financeiros ou impostos sobre lucro.
