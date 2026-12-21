@@ -4,6 +4,8 @@ Estudos de caso didáticos construídos a partir de temas do meu portfólio prof
 
 ## 01 · Faturamento e contas a receber
 
+**Projeto completo publicado:** [Faturamento & Recebíveis — V2.0 (Power BI)](https://github.com/barbaravelosodalmeida-dotcom/barbaravelosodalmeida-dotcom/tree/main/projetos/faturamento). Inclui o PBIX, a base fictícia de 60 faturas e as medidas DAX. O exemplo simplificado abaixo é independente do dashboard completo.
+
 **Problema:** identificar valores recebidos, vencidos e a vencer, priorizando o acompanhamento financeiro.
 
 **Modelo:** uma linha por título; chave ID; cliente fictício, valor, valor recebido e data de vencimento. Data de referência: 30/11/2026.
@@ -59,58 +61,3 @@ FROM titulos;
 ```sql
 WITH dre(conta, orcado, realizado, sinal) AS (
   VALUES ('Receita liquida',110000,100000,1),
-         ('Custos',52000,50000,-1),
-         ('Despesas',24000,20000,-1)
-)
-SELECT SUM(orcado * sinal) AS resultado_orcado,
-       SUM(realizado * sinal) AS resultado_realizado,
-       SUM((realizado - orcado) * sinal) AS variacao_resultado,
-       ROUND(100.0 * SUM(realizado * sinal) /
-             NULLIF(SUM(CASE WHEN sinal = 1 THEN realizado ELSE 0 END),0),2)
-             AS margem_realizada_pct
-FROM dre;
-```
-
-**Interpretação:** custos e despesas menores compensaram parcialmente a queda de receita; o resultado ficou R$ 4 mil abaixo do planejado. A margem realizada foi de 30%.
-
-**Aplicação em Power BI:** matriz hierárquica de DRE, gráfico de variações, evolução mensal e segmentação por unidade e conta.
-
-## 03 · Checking de mídia e validação de documentos
-
-**Problema:** acompanhar pedidos de inserção (PIs), conferir notas fiscais de veículos e sinalizar divergências para tratamento.
-
-**Modelo:** uma linha por PI, identificador de NF, valor previsto e valor apresentado. Nesta amostra, considera-se uma única nota por PI e tolerância zero.
-
-| PI | Cliente | Valor PI (R$) | NF | Valor NF (R$) | Status |
-|---|---|---:|---|---:|---|
-| PI-001 | A | 10.000 | NF-101 | 10.000 | Conforme |
-| PI-002 | B | 7.500 | — | — | NF pendente |
-| PI-003 | C | 12.000 | NF-103 | 11.500 | Divergência |
-| PI-004 | A | 5.000 | NF-104 | 5.000 | Conforme |
-
-```sql
-WITH checking(pi, cliente, valor_pi, nf, valor_nf) AS (
-  VALUES ('PI-001','A',10000,'NF-101',10000),
-         ('PI-002','B',7500,NULL,NULL),
-         ('PI-003','C',12000,'NF-103',11500),
-         ('PI-004','A',5000,'NF-104',5000)
-), validacao AS (
-  SELECT *, CASE WHEN nf IS NULL THEN 'NF pendente'
-                 WHEN valor_nf IS NULL OR valor_nf <> valor_pi THEN 'Divergencia'
-                 ELSE 'Conforme' END AS status
-  FROM checking
-)
-SELECT status, COUNT(*) AS quantidade, SUM(valor_pi) AS valor_pi_total
-FROM validacao
-GROUP BY status;
-```
-
-**Resultado da amostra:** 2 PIs conformes (50%), 1 pendente de nota (25%) e 1 com divergência (25%). A diferença do PI-003 é de R$ 500.
-
-**Aplicação em Power BI:** etapas de ETL para padronizar chaves, relacionar registros de PI e NF, identificar pendências, monitorar status e permitir detalhamento por cliente e período.
-
----
-
-## Como reproduzir
-
-As três consultas usam apenas SQLite e registros fornecidos nas cláusulas CTE. Copie cada bloco SQL para um editor SQLite e execute separadamente. As sugestões de visualização e DAX servem como roteiro de modelagem para Power BI; não são arquivos .pbix executáveis.
